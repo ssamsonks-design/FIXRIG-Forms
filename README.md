@@ -1,2 +1,170 @@
-# FIXRIG-Forms
-Online Forms Operations &amp; Maintenance 
+
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FIXRIG LIMITED - O&M HUB</title>
+<style>
+:root{--navy:#0A2A4A;--yellow:#FFC700;--bg:#F2F2F2}
+*{box-sizing:border-box;font-family:Arial,system-ui}body{margin:0;background:var(--bg)}
+header{background:#fff;padding:10px;text-align:center;position:sticky;top:0;z-index:20;border-bottom:4px solid var(--yellow)}
+header img{width:280px;max-width:90%}header p{margin:4px 0 0;font-size:13px;color:var(--navy)}
+.tabs{display:flex;background:#fff;overflow-x:auto;position:sticky;top:118px;z-index:20;border-bottom:1px solid #ddd}.tabs button{flex:1;white-space:nowrap;border:0;background:#fff;padding:12px 4px;font-weight:800;cursor:pointer;font-size:11px}.tabs button.on{background:var(--yellow)}
+.wrap{max-width:900px;margin:16px auto;padding:0 12px 50px}.card{background:#fff;border-radius:14px;padding:20px;box-shadow:0 4px 20px rgba(0,0,0,.08);margin-bottom:16px}
+h2{margin:0}h3{margin:22px 0 8px;background:var(--navy);color:#fff;padding:11px;border-radius:8px}h3 span{color:var(--yellow)}
+label{display:block;font-weight:700;font-size:13px;margin:13px 0 5px}input,select,textarea{width:100%;padding:12px;border:1.5px solid #d1d5db;border-radius:9px;font-size:15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.subtabs{display:flex;gap:8px}.subtabs button{flex:1;padding:12px;border:0;border-radius:9px;font-weight:800;cursor:pointer;background:#e2e8f0}.subtabs button.on{background:var(--yellow)}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:8px;text-align:center}th{background:var(--navy);color:#fff}td:first-child{background:#E8EEF5;text-align:left;font-size:14px}td input{width:22px;height:22px;accent-color:var(--yellow)}td input[type=text]{width:100%;height:auto}
+.imgbox{border:2px dashed #cbd5e1;border-radius:10px;padding:10px;text-align:center}.imgbox img{width:48%;border-radius:8px;margin:4px}
+canvas{border:1.5px solid #d1d5db;border-radius:9px;width:100%;height:100px;touch-action:none;background:#fff}
+.btn{background:var(--yellow);border:0;color:var(--navy);padding:14px;width:100%;border-radius:10px;font-weight:900;font-size:16px;cursor:pointer;margin-top:12px}.btn2{background:var(--navy);color:#fff}.btn3{background:#16a34a;color:#fff}.btn4{background:var(--navy);color:var(--yellow)}
+.hide{display:none}.rep{border:1px solid #ddd;border-radius:10px;padding:12px;margin-top:10px}.rep img{width:100%;border-radius:8px;margin-top:6px}
+.badge{font-size:12px;background:#FFF3C4;padding:3px 8px;border-radius:20px;font-weight:bold}.chk{accent-color:var(--yellow);width:18px;height:18px}.tot{background:#FFF3C4;padding:12px;border-radius:10px;font-weight:800;margin-top:10px}
+@media(max-width:600px){.row,.row3{grid-template-columns:1fr}}
+</style></head><body>
+<header><img src="logo.jpg" alt="FIXRIG"><p>FIXRIG OPERATION AND MAINTENANCE LIMITED • Kokopo, ENB, PNG<br>Email: <b>fixrigltd@gmail.com</b> | WhatsApp: <b>72290439</b></p></header>
+<div class="tabs">
+<button class="on" onclick="showTab(1,this)">TAB 1<br>Maintenance</button><button onclick="showTab(2,this)">TAB 2<br>Operations</button><button onclick="showTab(3,this)">TAB 3<br>Enquiry</button><button onclick="showTab(4,this)">TAB 4<br>All Reports</button><button onclick="showTab(5,this)">TAB 5<br>Quotation</button><button onclick="showTab(6,this)">TAB 6<br>Invoice</button>
+</div>
+<div class="wrap">
+
+<!-- TAB 1 -->
+<div id="tab1"><div class="card">
+<h2>TAB 1: MAINTENANCE FORMS</h2>
+<div class="subtabs"><button id="btnA" class="on" onclick="subTab('A')">A) Preventative Inspection</button><button id="btnB" onclick="subTab('B')">B) Corrective Maintenance</button></div>
+<div class="row"><div><label>Technician Name *</label><input id="m_tech" value="Samson Savakuma"></div><div><label id="lblNum">Work Request Number: *</label><input id="m_num" value="FR-WR-2026-001"></div></div>
+<div class="row"><div><label>Date</label><input type="date" id="m_date"></div><div><label>Site / Location</label><select id="m_loc"><option>Kokopo</option><option>Rabaul</option><option>Kimbe</option><option>Lae</option><option>Port Moresby</option><option>Other</option></select></div></div>
+<div class="row"><div><label>Asset No:</label><input id="m_asset" placeholder="Asset No"></div><div><label>Customer No:</label><input id="m_custno" placeholder="CUST-001"></div></div>
+<div class="row"><div><label>Customer Name:</label><input id="m_cust" placeholder="Customer / Company"></div><div><label>Vehicle / Plate No <small>[If Vehicle, fill. If not, leave blank]</small></label><input id="m_vehicle"></div></div>
+<label>SELECT EQUIPMENT - 21 Items *</label>
+<select id="m_equip" onchange="autoGen(this.value,'m_checklist')">
+<optgroup label="Group 1 - Mechanical / Plant"><option value="Compressor">1. Compressor</option><option value="Pump">2. Pump</option><option value="Generator">3. Generator</option><option value="Hose">4. Hose</option><option value="Vehicle">5. Vehicle</option><option value="Valve">6. Valve</option></optgroup>
+<optgroup label="Group 2 - Electrical / Building"><option value="Air Condition">7. Air Condition</option><option value="Switch Board">8. Switch Board</option><option value="Light">9. Light</option><option value="Building">10. Building</option></optgroup>
+<optgroup label="Group 3 - Fuel System / Tanks"><option value="Tanks">11. Tanks</option><option value="Above Ground Pipes">12. Above Ground Pipes</option><option value="Filter & Strainers">13. Filter & Strainers</option><option value="Interceptor">14. Interceptor</option><option value="Vents">15. Vents</option><option value="Flow Meter">16. Flow Meter</option><option value="Filter Water Separator">17. Filter Water Separator</option><option value="Drum">18. Drum</option></optgroup>
+<optgroup label="Group 4 - Workshop / Storage"><option value="Spray Booth">19. Spray Booth</option><option value="Stacks & Racks">20. Stacks & Racks</option><option value="Other">21. Other - Type Here</option></optgroup>
+</select><input id="m_other" class="hide" placeholder="Type Other Equipment..." style="margin-top:8px">
+<div id="m_checklist"></div>
+<label>Fault Found / Work Done</label><textarea id="m_fault" rows="2"></textarea>
+<label>Summary *</label><textarea id="m_summary" rows="3"></textarea>
+<label>Images - Up to 4 - INSIDE REPORT</label><div class="imgbox"><input type="file" accept="image/*" multiple onchange="previewMulti(this,'m_imgs')"><div id="m_imgs"></div></div>
+<div class="row"><div><label>Technician Signature</label><canvas id="sigM_T"></canvas><small onclick="clearC('sigM_T')" style="cursor:pointer">Clear</small><input id="m_signT" placeholder="Technician Name"></div><div><label>Customer Signature</label><canvas id="sigM_C"></canvas><small onclick="clearC('sigM_C')" style="cursor:pointer">Clear</small><input id="m_signC" placeholder="Customer Name"></div></div>
+<button class="btn" onclick="saveMaint()">✅ SAVE > CONVERT TO PDF / WORD / EXCEL</button>
+<button class="btn btn3" onclick="sendMaintEmail()">📧 SEND BY EMAIL - fixrigltd@gmail.com</button>
+</div></div>
+
+<!-- TAB 2 -->
+<div id="tab2" class="hide"><div class="card"><h2>TAB 2: OPERATIONS INSPECTION & REPORT</h2>
+<div class="row"><div><label>Technician Name *</label><input id="o_tech" value="Samson Savakuma"></div><div><label>Operation Report #: *</label><input id="o_num" placeholder="OP-2026-001"></div></div>
+<div class="row"><div><label>Date</label><input type="date" id="o_date"></div><div><label>Site / Location</label><input id="o_site" placeholder="Kokopo"></div></div>
+<div class="row"><div><label>Asset No:</label><input id="o_asset" placeholder="Asset No"></div><div><label>Customer No:</label><input id="o_custno" placeholder="CUST-001"></div></div>
+<div class="row"><div><label>Customer Name:</label><input id="o_cust"></div><div><label>Vehicle / Plate No <small>[If Vehicle, fill. If not, leave blank]</small></label><input id="o_vehicle"></div></div>
+<label>Equipment Type - Same 21 Items *</label><select id="o_equip" onchange="autoGen(this.value,'o_checklist')"></select>
+<div id="o_checklist"></div>
+<label>Fault Found / Work Done</label><textarea id="o_fault" rows="2"></textarea>
+<label>Summary *</label><textarea id="o_summary" rows="3"></textarea>
+<label>Images - Up to 4 - INSIDE REPORT</label><div class="imgbox"><input type="file" accept="image/*" multiple onchange="previewMulti(this,'o_imgs')"><div id="o_imgs"></div></div>
+<div class="row"><div><label>Technician Signature</label><canvas id="sigO_T"></canvas><small onclick="clearC('sigO_T')" style="cursor:pointer">Clear</small><input id="o_signT"></div><div><label>Customer Signature</label><canvas id="sigO_C"></canvas><small onclick="clearC('sigO_C')" style="cursor:pointer">Clear</small><input id="o_signC"></div></div>
+<button class="btn" onclick="saveOps()">✅ SAVE > CONVERT TO PDF / WORD / EXCEL</button>
+<button class="btn btn3" onclick="sendOpsEmail()">📧 SEND BY EMAIL - fixrigltd@gmail.com</button></div></div>
+
+<!-- TAB 3 -->
+<div id="tab3" class="hide"><div class="card"><h2>TAB 3: CUSTOMER ENQUIRY DEVELOPMENT</h2>
+<div class="row"><div><label>Customer Name / Company *</label><input id="e_name"></div><div><label>Phone / WhatsApp *</label><input id="e_phone"></div></div>
+<div class="row"><div><label>Email</label><input id="e_email"></div><div><label>Location</label><select id="e_loc"><option>Kokopo</option><option>Rabaul</option><option>Kimbe</option><option>Lae</option><option>Port Moresby</option><option>Other</option></select></div></div>
+<label>Enquiry Type</label><select id="e_type"><option>GPS Tracking</option><option>Maintenance</option><option>Auto-Electrical</option><option>Breakdown</option><option>Other</option></select>
+<label>Enquiry Details</label><textarea id="e_details" rows="4"></textarea>
+<div class="row"><div><label>Follow-up Date</label><input type="date" id="e_follow"></div><div><label>Status</label><select id="e_status"><option>New</option><option>Quoted</option><option>Won</option><option>Lost</option></select></div></div>
+<label>Technician / Staff Assigned</label><input id="e_staff" value="Samson Savakuma">
+<button class="btn" onclick="saveEnq()">✅ SAVE ENQUIRY</button>
+<button class="btn btn2" onclick="enquiryToQuote()">➡️ EXTRACT TO QUOTATION - TAB 5</button>
+<button class="btn btn3" onclick="sendEnqEmail()">📧 SEND BY EMAIL - fixrigltd@gmail.com</button></div></div>
+
+<!-- TAB 4 -->
+<div id="tab4" class="hide"><div class="card"><h2>TAB 4: ALL SUMMARY REPORTS</h2>
+<label>Search by: Date / Customer / Vehicle / Report Number / Technician</label><input id="searchR" oninput="render()" placeholder="Search...">
+<label>Filter</label><select id="filterR" onchange="render()"><option>All</option><option>Maintenance</option><option>Operations</option><option>Enquiry</option><option>Quotation</option><option>Invoice</option></select>
+<div id="list"></div>
+<h3>EXPORT <span>OPTIONS - Tick More Than One</span></h3>
+<label><input type="checkbox" id="exWord" class="chk"> Word (.doc)</label>
+<label><input type="checkbox" id="exExcel" class="chk"> Excel (.csv)</label>
+<label><input type="checkbox" id="exPdf" class="chk"> PDF</label>
+<button class="btn btn2" onclick="exportSelected()">⬇️ EXPORT SELECTED</button>
+<button class="btn btn3" onclick="sendSelected()">📲 SEND TO CUSTOMER via WhatsApp / Email</button>
+<button class="btn btn4" onclick="clearAll()">🗑️ Clear All</button></div></div>
+
+<!-- TAB 5 QUOTATION -->
+<div id="tab5" class="hide"><div class="card"><h2>TAB 5: QUOTATION GENERATOR</h2><p><small>NEW or Extract from Customer Enquiry Tab</small></p>
+<div class="row"><div><label>1. Customer Number / Phone *</label><input id="q_phone"></div><div><label>2. Customer Name *</label><input id="q_name"></div></div>
+<div class="row"><div><label>3. Date</label><input type="date" id="q_date"></div><div><label>Quotation Validity Date</label><input type="date" id="q_valid"></div></div>
+<label>4. Quotation Number - Auto-Generate</label><div class="row"><div><input id="q_num" readonly></div><div><button class="btn btn2" style="margin:0" onclick="genQNum()">🔄 Auto-Generate</button></div></div>
+<label>5. Description of Activity + Qty</label><textarea id="q_desc" rows="3" placeholder="Example: Generator Service - Qty 1"></textarea>
+<div class="row3"><div><label>6. Labour Cost + Qty</label><input type="number" id="q_lab" value="0" oninput="calcQ()"></div><div><label>7. Material Cost</label><input type="number" id="q_mat" value="0" oninput="calcQ()"></div><div><label>8. Equipment Cost</label><input type="number" id="q_eq" value="0" oninput="calcQ()"></div></div>
+<div class="tot">9. Subtotal: K <span id="q_sub">0.00</span> &nbsp;|&nbsp; 10. 10% GST: K <span id="q_gst">0.00</span> &nbsp;|&nbsp; 11. TOTAL: K <span id="q_tot">0.00</span></div>
+<button class="btn" onclick="saveQuote()">✅ SAVE QUOTATION</button>
+<button class="btn btn2" onclick="exportQuotePDF()">⬇️ EXPORT TO PDF</button>
+<button class="btn btn3" onclick="sendQuoteEmail()">📧 SEND PDF BY EMAIL - fixrigltd@gmail.com</button>
+</div></div>
+
+<!-- TAB 6 INVOICE -->
+<div id="tab6" class="hide"><div class="card"><h2>TAB 6: INVOICE GENERATOR</h2>
+<label>1. Select Quotation Number - Auto-Fills Form - Do NOT Re-type</label>
+<select id="inv_q" onchange="fillInvoice()"><option value="">-- Select Quotation --</option></select>
+<div class="row"><div><label>2. Invoice Number - Auto-Generate</label><input id="inv_num" readonly></div><div><label>Customer Name</label><input id="inv_name" readonly></div></div>
+<div class="row"><div><label>3. Invoice Date</label><input type="date" id="inv_date"></div><div><label>Due Date</label><input type="date" id="inv_due"></div></div>
+<label>Description / Items - From Quotation</label><textarea id="inv_desc" rows="3" readonly></textarea>
+<label>Total From Quotation (K)</label><input id="inv_total" readonly>
+<label>4. Payment Status</label><select id="inv_status"><option>Unpaid</option><option>Paid</option><option>Partial</option></select>
+<button class="btn" onclick="saveInvoice()">✅ SAVE INVOICE</button>
+<button class="btn btn2" onclick="exportInvoicePDF()">⬇️ EXPORT INVOICE DATA TO PDF</button>
+<button class="btn btn3" onclick="sendInvoiceEmail()">📧 SEND BY EMAIL - fixrigltd@gmail.com</button>
+</div></div>
+
+</div>
+<script>
+const T={"Generator":["Check oil level & leaks","Check coolant & radiator","Check battery & terminals","Check fuel system & filters","Test start / load test","Check exhaust & noise","Check control panel / alarms","Check belts & hoses"],"Compressor":["Check oil & air filter","Check belts & couplings","Check pressure gauge & safety valve","Check for air leaks","Test start / pressure build-up","Drain condensate"],"Pump":["Check suction & discharge","Check seals & leaks","Check impeller / motor","Test flow & pressure","Check electrical connections"],"Hose":["Check for cracks / wear","Check fittings & clamps","Pressure test","Check for leaks"],"Vehicle":["Check engine oil & coolant","Check brakes & tyres","Check lights & horn","Check battery","Check steering & suspension","Check registration / safety"],"Valve":["Check operation open/close","Check for leaks","Check handle / actuator","Lubricate"],"Air Condition":["Check filters","Check gas / refrigerant","Check compressor & fan","Check thermostat","Clean coils","Test cooling"],"Switch Board":["Check breakers / fuses","Check wiring & terminals","Check earthing","Test RCD / safety switch","Check for overheating / smell"],"Light":["Check bulbs / fittings","Check switches","Check wiring","Test all lights"],"Building":["Check roof & gutters","Check doors / windows","Check walls / floors","Check plumbing / drainage","Check safety exits"],"Tanks":["Check tank level & gauge","Check for leaks / corrosion","Check vents & caps","Check bund / containment","Check labels"],"Above Ground Pipes":["Check pipes for leaks / rust","Check supports / clamps","Check joints / flanges","Check insulation / paint"],"Filter & Strainers":["Check filter element","Clean / replace strainer","Check differential pressure","Check for leaks"],"Interceptor":["Check oil / water level","Clean interceptor","Check inlet / outlet","Check for blockage"],"Vents":["Check vent caps","Check for blockage","Check flame arrestor if fitted"],"Flow Meter":["Check reading & calibration","Check connections","Check for leaks","Verify accuracy"],"Filter Water Separator":["Check filter element","Drain water - check for contamination","Check seals / O-rings","Check differential pressure","Test flow","Check for leaks"],"Drum":["Check drum condition / leaks","Check labels & seals","Check storage area","Check bund"],"Spray Booth":["Check filters & fans","Check lights","Check spray guns / hoses","Check booth cleanliness","Test airflow"],"Stacks & Racks":["Check stability","Check for damage / overload","Check labels","Check floor / anchoring"],"Other":["General visual inspection","Check operation","Check safety","Check cleanliness","Note any defects"]};
+function buildChecklist(equip,divId){let items=T[equip]||T["Other"];let h=`<h3>AUTO-GENERATED - <span>${equip.toUpperCase()}</span></h3><table><tr><th>Item</th><th>OK</th><th>Fix</th><th>N/A</th><th>Comment</th></tr>`;items.forEach((it,i)=>{h+=`<tr><td>${it}</td><td><input type="radio" name="${divId}_${i}" value="OK"></td><td><input type="radio" name="${divId}_${i}" value="Fix"></td><td><input type="radio" name="${divId}_${i}" value="N/A"></td><td><input type="text" placeholder="Comment"></td></tr>`});h+=`</table>`;document.getElementById(divId).innerHTML=h;}
+function autoGen(val,divId){if(val=='Other'&&divId=='m_checklist')document.getElementById('m_other').classList.remove('hide');buildChecklist(val,divId);}
+document.getElementById('o_equip').innerHTML=document.getElementById('m_equip').innerHTML;
+let reports=JSON.parse(localStorage.getItem('fixrig_reports')||'[]');let curForm='A';let selectedIds=new Set();
+function showTab(n,btn){[1,2,3,4,5,6].forEach(i=>document.getElementById('tab'+i).classList.toggle('hide',i!==n));document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');if(n==4)render();if(n==6)refreshQuotes();}
+function subTab(f){curForm=f;document.getElementById('btnA').classList.toggle('on',f=='A');document.getElementById('btnB').classList.toggle('on',f=='B');document.getElementById('lblNum').textContent=f=='A'?'Work Request Number: *':'Service Report Number: *';}
+function makeSig(id){let c=document.getElementById(id),ctx=c.getContext('2d'),d=false;c.addEventListener('pointerdown',e=>{d=true;ctx.beginPath();ctx.moveTo(e.offsetX,e.offsetY)});c.addEventListener('pointermove',e=>{if(d){ctx.lineTo(e.offsetX,e.offsetY);ctx.stroke()}});addEventListener('pointerup',()=>d=false);}
+['sigM_T','sigM_C','sigO_T','sigO_C'].forEach(makeSig);function clearC(id){let c=document.getElementById(id);c.getContext('2d').clearRect(0,0,c.width,c.height);}
+function previewMulti(inp,divId){let div=document.getElementById(divId);div.innerHTML='';Array.from(inp.files).slice(0,4).forEach(f=>{let r=new FileReader();r.onload=e=>{let im=document.createElement('img');im.src=e.target.result;im.dataset.data=e.target.result;div.appendChild(im)};r.readAsDataURL(f)});}
+function getImgs(divId){return Array.from(document.querySelectorAll('#'+divId+' img')).map(i=>i.dataset.data||i.src)}
+function getChecks(divId){let out=[];document.querySelectorAll('#'+divId+' table tr').forEach((tr,idx)=>{if(idx==0)return;let item=tr.cells[0].innerText;let checked=tr.querySelector('input[type=radio]:checked');let com=tr.querySelector('input[type=text]').value;out.push(item+': '+(checked?checked.value:'-')+(com?' ('+com+')':''))});return out.join(' | ')}
+function buildMaintObj(){let equip=document.getElementById('m_equip').value=='Other'?document.getElementById('m_other').value||'Other':document.getElementById('m_equip').value;return {id:Date.now(),type:'Maintenance',form:curForm=='A'?'Preventative Inspection':'Corrective Maintenance',tech:document.getElementById('m_tech').value,num:document.getElementById('m_num').value,date:document.getElementById('m_date').value,vehicle:document.getElementById('m_vehicle').value,customer:document.getElementById('m_cust').value,custno:document.getElementById('m_custno').value,asset:document.getElementById('m_asset').value,loc:document.getElementById('m_loc').value,equip:equip,checklist:getChecks('m_checklist'),fault:document.getElementById('m_fault').value,summary:document.getElementById('m_summary').value,imgs:getImgs('m_imgs'),sigT:document.getElementById('sigM_T').toDataURL(),sigC:document.getElementById('sigM_C').toDataURL(),signT:document.getElementById('m_signT').value,signC:document.getElementById('m_signC').value};}
+function saveMaint(){let r=buildMaintObj();if(!r.tech||!r.num)return alert('Fill Technician + Number');reports.unshift(r);localStorage.setItem('fixrig_reports',JSON.stringify(reports));alert('✅ Saved! Go to TAB 4');}
+function sendMaintEmail(){let r=buildMaintObj();window.location.href=`mailto:${r.customer||''}?subject=FIXRIG ${r.form} ${r.num}&body=${encodeURIComponent('FIXRIG LIMITED\n'+r.form+' '+r.num+'\nCustomer: '+r.customer+'\nEquipment: '+r.equip+'\nSummary: '+r.summary+'\n\nSent from fixrigltd@gmail.com - Please export PDF from TAB 4 and attach.')}`;}
+function buildOpsObj(){return {id:Date.now(),type:'Operations',form:'Operations Inspection & Report',tech:document.getElementById('o_tech').value,num:document.getElementById('o_num').value,date:document.getElementById('o_date').value,vehicle:document.getElementById('o_vehicle').value,customer:document.getElementById('o_cust').value,custno:document.getElementById('o_custno').value,asset:document.getElementById('o_asset').value,loc:document.getElementById('o_site').value,equip:document.getElementById('o_equip').value,checklist:getChecks('o_checklist'),fault:document.getElementById('o_fault').value,summary:document.getElementById('o_summary').value,imgs:getImgs('o_imgs'),sigT:document.getElementById('sigO_T').toDataURL(),sigC:document.getElementById('sigO_C').toDataURL(),signT:document.getElementById('o_signT').value,signC:document.getElementById('o_signC').value};}
+function saveOps(){let r=buildOpsObj();if(!r.tech||!r.num)return alert('Fill Technician + Operation #');reports.unshift(r);localStorage.setItem('fixrig_reports',JSON.stringify(reports));alert('✅ Operations Saved!');}
+function sendOpsEmail(){let r=buildOpsObj();window.location.href=`mailto:?subject=FIXRIG Operations ${r.num}&body=${encodeURIComponent('FIXRIG LIMITED Operations Report '+r.num+'\nCustomer: '+r.customer+'\nEquipment: '+r.equip+'\nSummary: '+r.summary+'\n\nSent from fixrigltd@gmail.com')}`;}
+function buildEnqObj(){return {id:Date.now(),type:'Enquiry',form:'Customer Enquiry',tech:document.getElementById('e_staff').value||'Staff',num:'ENQ-'+Date.now().toString().slice(-4),date:document.getElementById('e_follow').value,customer:document.getElementById('e_name').value,vehicle:'',equip:document.getElementById('e_type').value,summary:`Phone:${document.getElementById('e_phone').value} Email:${document.getElementById('e_email').value} Loc:${document.getElementById('e_loc').value} Status:${document.getElementById('e_status').value} - ${document.getElementById('e_details').value}`,imgs:[],sigT:'',sigC:'',signT:'',signC:'',phone:document.getElementById('e_phone').value,details:document.getElementById('e_details').value};}
+function saveEnq(){let r=buildEnqObj();if(!r.customer)return alert('Fill Customer');reports.unshift(r);localStorage.setItem('fixrig_reports',JSON.stringify(reports));alert('✅ Enquiry Saved!');}
+function sendEnqEmail(){let r=buildEnqObj();window.location.href=`mailto:?subject=FIXRIG Enquiry - ${r.customer}&body=${encodeURIComponent('FIXRIG LIMITED Enquiry\nCustomer: '+r.customer+'\n'+r.summary+'\n\nSent from fixrigltd@gmail.com')}`;}
+function enquiryToQuote(){let n=document.getElementById('e_name').value,p=document.getElementById('e_phone').value,d=document.getElementById('e_details').value;if(!n)return alert('Fill Customer Name in Enquiry first');document.getElementById('q_name').value=n;document.getElementById('q_phone').value=p;document.getElementById('q_desc').value=d;genQNum();document.querySelectorAll('.tabs button')[4].click();alert('✅ Enquiry copied to Quotation - Fill costs now');}
+function render(){let f=document.getElementById('filterR').value,q=document.getElementById('searchR').value.toLowerCase();let list=reports.filter(r=>(f=='All'||r.type==f)&&JSON.stringify(r).toLowerCase().includes(q));document.getElementById('list').innerHTML=list.map(r=>`<div class="rep"><label><input type="checkbox" class="chk" ${selectedIds.has(r.id)?'checked':''} onchange="toggleSel(${r.id},this.checked)"> SELECT</label><br><b>${r.type} - ${r.form}</b> • ${r.num} <span class="badge">${r.equip||''}</span><br>Customer: ${r.customer} (${r.custno||r.phone||''}) | Tech: ${r.tech} | Asset: ${r.asset||'-'} | Vehicle: ${r.vehicle||'-'} | Date: ${r.date}<br><small>${r.summary}</small><br><small>${r.checklist||''}</small>${(r.imgs||[]).map(im=>`<img src="${im}">`).join('')}${r.sigT?`<p>Tech Sig: ${r.signT}<br><img src="${r.sigT}" style="width:200px;border:1px solid #000"></p>`:''}${r.sigC?`<p>Cust Sig: ${r.signC}<br><img src="${r.sigC}" style="width:200px;border:1px solid #000"></p>`:''}</div>`).join('')||'<p>No reports yet</p>';}
+function toggleSel(id,on){if(on)selectedIds.add(id);else selectedIds.delete(id);}
+function getSel(){let s=reports.filter(r=>selectedIds.has(r.id));return s.length?s:[reports[0]];}
+function buildHTML(r){return `<html><body style="font-family:Arial"><div style="background:#fff;padding:15px;text-align:center;border-bottom:4px solid #FFC700"><img src="logo.jpg" style="width:260px"><p style="margin:5px 0 0;color:#0A2A4A">FIXRIG LIMITED • Kokopo, ENB, PNG<br>Email: fixrigltd@gmail.com | WhatsApp: 72290439</p></div><div style="padding:20px"><h2>${r.type} - ${r.form} - ${r.num}</h2><p><b>Technician:</b> ${r.tech}<br><b>Customer:</b> ${r.customer} (${r.custno||''})<br><b>Asset No:</b> ${r.asset||'-'}<br><b>Site / Location:</b> ${r.loc||'-'}<br><b>Vehicle:</b> ${r.vehicle||'-'}<br><b>Equipment:</b> ${r.equip}<br><b>Date:</b> ${r.date}<br><b>Fault:</b> ${r.fault||'-'}</p><p><b>Checklist:</b><br>${(r.checklist||'').replaceAll('|','<br>')}</p><p><b>Summary:</b><br>${r.summary}</p>${(r.imgs||[]).map(im=>`<img src="${im}" style="width:100%;margin:6px 0">`).join('')}${r.sigT?`<h3>Technician Signature - ${r.signT}</h3><img src="${r.sigT}" style="width:260px;border:1px solid #000">`:''}${r.sigC?`<h3>Customer Signature - ${r.signC}</h3><img src="${r.sigC}" style="width:260px;border:1px solid #000">`:''}<p>FIXRIG LIMITED • We Fix. We Maintain. We Keep You Running.</p></div></body></html>`}
+function exportSelected(){let sel=getSel();if(!sel[0])return alert('No report');let doWord=document.getElementById('exWord').checked,doExcel=document.getElementById('exExcel').checked,doPdf=document.getElementById('exPdf').checked;if(!doWord&&!doExcel&&!doPdf)return alert('Tick at least one');
+if(doWord){sel.forEach(r=>{let blob=new Blob(['\ufeff',buildHTML(r)],{type:'application/msword'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`FIXRIG-${r.type}-${r.num}.doc`;a.click();});}
+if(doExcel){let csv='FIXRIG LIMITED - fixrigltd@gmail.com - 72290439\nType,Form,Report No,Technician,Customer,Customer No,Asset No,Vehicle,Equipment,Date,Summary,Checklist\n'+sel.map(r=>`"${r.type}","${r.form}","${r.num}","${r.tech}","${r.customer}","${r.custno||''}","${r.asset||''}","${r.vehicle}","${r.equip}","${r.date}","${(r.summary||'').replace(/"/g,'')}","${(r.checklist||'').replace(/"/g,'')}"`).join('\n');let blob=new Blob([csv],{type:'text/csv'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='FIXRIG-Reports.csv';a.click();}
+if(doPdf){sel.forEach(r=>{let w=window.open('');w.document.write(buildHTML(r));w.document.close();setTimeout(()=>w.print(),300);});}
+alert('✅ Exported!');}
+function sendSelected(){let sel=getSel();if(!sel[0])return alert('Select a report');let r=sel[0];let txt=`FIXRIG LIMITED - ${r.type} Report ${r.num}\nCustomer: ${r.customer}\nTech: ${r.tech}\nEquipment: ${r.equip}\nSummary: ${r.summary}\nImages + Signatures in PDF/Word.`;window.open('https://wa.me/67572290439?text='+encodeURIComponent(txt));}
+function clearAll(){if(confirm('Delete all?')){reports=[];selectedIds.clear();localStorage.removeItem('fixrig_reports');render();}}
+function genQNum(){let n=reports.filter(r=>r.type=='Quotation').length+1;document.getElementById('q_num').value='FR-Q-2026-'+String(n).padStart(3,'0');}
+function calcQ(){let l=parseFloat(document.getElementById('q_lab').value||0),m=parseFloat(document.getElementById('q_mat').value||0),e=parseFloat(document.getElementById('q_eq').value||0);let sub=l+m+e,gst=sub*0.10,tot=sub+gst;document.getElementById('q_sub').textContent=sub.toFixed(2);document.getElementById('q_gst').textContent=gst.toFixed(2);document.getElementById('q_tot').textContent=tot.toFixed(2);return {sub,gst,tot};}
+function getQuoteData(){let c=calcQ();return {id:Date.now(),type:'Quotation',form:'Quotation',tech:'Samson Savakuma',num:document.getElementById('q_num').value||'FR-Q-2026-001',date:document.getElementById('q_date').value,customer:document.getElementById('q_name').value,custno:document.getElementById('q_phone').value,equip:document.getElementById('q_desc').value,summary:`Validity:${document.getElementById('q_valid').value} Labour:K${document.getElementById('q_lab').value} Material:K${document.getElementById('q_mat').value} Equipment:K${document.getElementById('q_eq').value} Subtotal:K${c.sub.toFixed(2)} GST 10%:K${c.gst.toFixed(2)} TOTAL:K${c.tot.toFixed(2)}`,imgs:[],sigT:'',sigC:'',signT:'',signC:'',total:c.tot,desc:document.getElementById('q_desc').value,lab:document.getElementById('q_lab').value,mat:document.getElementById('q_mat').value,eq:document.getElementById('q_eq').value,valid:document.getElementById('q_valid').value,sub:c.sub,gst:c.gst};}
+function saveQuote(){let r=getQuoteData();if(!r.customer)return alert('Fill Customer Name');if(!r.num)genQNum();r.num=document.getElementById('q_num').value;reports.unshift(r);localStorage.setItem('fixrig_reports',JSON.stringify(reports));alert('✅ Quotation Saved! Go to TAB 4 or TAB 6');refreshQuotes();}
+function buildQuoteHTML(r){return `<html><body style="font-family:Arial"><div style="background:#fff;padding:15px;text-align:center;border-bottom:4px solid #FFC700"><img src="logo.jpg" style="width:260px"><p>FIXRIG LIMITED • Kokopo, ENB, PNG<br>fixrigltd@gmail.com | +675 7229 0439</p></div><div style="padding:20px"><h2>QUOTATION - ${r.num}</h2><p><b>Customer:</b> ${r.customer}<br><b>Customer No / Phone:</b> ${r.custno}<br><b>Date:</b> ${r.date} | <b>Valid Until:</b> ${r.valid||''}<br><b>Description:</b> ${r.desc||r.equip}</p><p>${r.summary}</p><p>Thank you for choosing FIXRIG LIMITED.</p></div></body></html>`}
+function exportQuotePDF(){let r=getQuoteData();let w=window.open('');w.document.write(buildQuoteHTML(r));w.document.close();setTimeout(()=>w.print(),300);}
+function sendQuoteEmail(){let r=getQuoteData();window.location.href=`mailto:?subject=FIXRIG Quotation ${r.num}&body=${encodeURIComponent('FIXRIG LIMITED Quotation '+r.num+'\nCustomer: '+r.customer+'\n'+r.summary+'\n\nFrom fixrigltd@gmail.com')}`;}
+function refreshQuotes(){let sel=document.getElementById('inv_q');let quotes=reports.filter(r=>r.type=='Quotation');sel.innerHTML='<option value="">-- Select Quotation --</option>'+quotes.map(q=>`<option value="${q.num}">${q.num} - ${q.customer} - K${(q.total||0).toFixed(2)}</option>`).join('');}
+function fillInvoice(){let qnum=document.getElementById('inv_q').value;let q=reports.find(r=>r.num==qnum);if(!q)return;document.getElementById('inv_name').value=q.customer;document.getElementById('inv_desc').value=q.desc||q.equip;document.getElementById('inv_total').value=(q.total||0).toFixed(2);let n=reports.filter(r=>r.type=='Invoice').length+1;document.getElementById('inv_num').value='FR-INV-2026-'+String(n).padStart(3,'0');}
+function getInvData(){return {id:Date.now(),type:'Invoice',form:'Invoice',tech:'Samson Savakuma',num:document.getElementById('inv_num').value||'FR-INV-2026-001',date:document.getElementById('inv_date').value,customer:document.getElementById('inv_name').value,equip:document.getElementById('inv_desc').value,summary:`From Quotation: ${document.getElementById('inv_q').value} | Due: ${document.getElementById('inv_due').value} | Status: ${document.getElementById('inv_status').value} | Total: K${document.getElementById('inv_total').value}`,imgs:[],sigT:'',sigC:'',signT:'',signC:'',total:parseFloat(document.getElementById('inv_total').value||0)};}
+function saveInvoice(){let r=getInvData();if(!r.customer)return alert('Select a Quotation first');reports.unshift(r);localStorage.setItem('fixrig_reports',JSON.stringify(reports));alert('✅ Invoice Saved!');}
+function exportInvoicePDF(){let r=getInvData();let w=window.open('');w.document.write(`<html><body style="font-family:Arial"><div style="background:#fff;padding:15px;text-align:center;border-bottom:4px solid #FFC700"><img src="logo.jpg" style="width:260px"><p>FIXRIG LIMITED • fixrigltd@gmail.com | +675 7229 0439</p></div><div style="padding:20px"><h2>INVOICE - ${r.num}</h2><p><b>Customer:</b> ${r.customer}<br><b>Date:</b> ${r.date}<br><b>Description:</b> ${r.equip}</p><p>${r.summary}</p><p>Please pay to FIXRIG LIMITED. Thank you.</p></div></body></html>`);w.document.close();setTimeout(()=>w.print(),300);}
+function sendInvoiceEmail(){let r=getInvData();window.location.href=`mailto:?subject=FIXRIG Invoice ${r.num}&body=${encodeURIComponent('FIXRIG LIMITED Invoice '+r.num+'\nCustomer: '+r.customer+'\n'+r.summary+'\n\nFrom fixrigltd@gmail.com')}`;}
+document.getElementById('m_date').valueAsDate=new Date();document.getElementById('o_date').valueAsDate=new Date();document.getElementById('q_date').valueAsDate=new Date();document.getElementById('inv_date').valueAsDate=new Date();autoGen('Generator','m_checklist');autoGen('Generator','o_checklist');genQNum();refreshQuotes();
+</script>
+</body></html>
